@@ -3,7 +3,7 @@
 import grpc
 import warnings
 
-from ai.v1 import ai_pb2 as ai_dot_v1_dot_ai__pb2
+from pb.ai.v1 import ai_pb2 as ai_dot_v1_dot_ai__pb2
 
 GRPC_GENERATED_VERSION = '1.76.0'
 GRPC_VERSION = grpc.__version__

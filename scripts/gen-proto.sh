@@ -36,5 +36,9 @@ touch python/pb/__init__.py
 touch python/pb/ai/__init__.py
 touch python/pb/ai/v1/__init__.py
 
+# Fix import paths in generated grpc files (common issue)
+find python/pb -name "*_pb2_grpc.py" -exec sed -i '' 's/^from ai\.v1 import/from pb.ai.v1 import/g' {} \; 2>/dev/null || \
+find python/pb -name "*_pb2_grpc.py" -exec sed -i 's/^from ai\.v1 import/from pb.ai.v1 import/g' {} \; 2>/dev/null || true
+
 echo "Protocol Buffer code generation completed!"
 
