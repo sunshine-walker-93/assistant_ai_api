@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package ai.v1;
+
+option go_package = "github.com/sunshine-walker-93/assistant_ai_api/pkg/pb/ai/v1;aipb";
+
+// AI Service provides unified entry point for AI agent processing
+service AIService {
+  // Process: Unified entry point for processing user requests
+  // Routes to appropriate agent internally or uses LangGraph orchestration
+  rpc Process(ProcessRequest) returns (ProcessResponse);
+  
+  // ProcessStream: Stream response support for real-time AI interactions
+  rpc ProcessStream(ProcessRequest) returns (stream ProcessResponse);
+  
+  // ListAgents: List all available agents (management interface)
+  rpc ListAgents(ListAgentsRequest) returns (ListAgentsResponse);
+}
+
+// ProcessRequest contains user input and context
+message ProcessRequest {
+  string user_id = 1;           // User identifier
+  string message = 2;            // User message/query
+  string agent_name = 3;         // Optional: Explicitly specify agent to use
+  map<string, string> context = 4;  // Additional context information
+  string session_id = 5;         // Optional: Session identifier for conversation history
+}
+
+// ProcessResponse contains agent response and metadata
+message ProcessResponse {
+  string agent_name = 1;         // Agent that processed the request
+  string response = 2;           // Agent response text
+  map<string, string> metadata = 3;  // Additional metadata (e.g., tokens used, model info)
+  bool is_streaming = 4;         // Indicates if this is a streaming response chunk
+  string session_id = 5;         // Session identifier
+}
+
+// ListAgentsRequest for querying available agents
+message ListAgentsRequest {
+  // Empty for now, can be extended with filters
+}
+
+// AgentInfo contains metadata about an agent
+message AgentInfo {
+  string name = 1;               // Agent name/identifier
+  string description = 2;        // Agent description
+  repeated string capabilities = 3;  // List of agent capabilities/tags
+  bool is_active = 4;            // Whether agent is currently active
+}
+
+// ListAgentsResponse contains list of available agents
+message ListAgentsResponse {
+  repeated AgentInfo agents = 1;  // List of available agents
+}
+
